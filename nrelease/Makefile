@@ -44,8 +44,8 @@ PUBLISHER?=	The DragonFly Project
 
 CHROOT_CMD?=	/usr/sbin/chroot ${ISOROOT} sh -c
 
-ISOFILE?=	${ISODIR}/dfly.iso
-IMGFILE?=	${ISODIR}/dfly.img
+ISOFILE?=	${ISODIR}/eccentricbsd.iso
+IMGFILE?=	${ISODIR}/eccentricbsd.img
 IMGMNT?=	${ISODIR}/mnt
 
 .if !make(nopkgs)
@@ -87,8 +87,8 @@ DSYNTH_OPT?=
 DSYNTH_OPT?= -S
 .endif
 .if make(gui)
-ISOFILE?=		${ISODIR}/dfly-gui.iso
-IMGFILE?=		${ISODIR}/dfly-gui.img
+ISOFILE?=		${ISODIR}/eccentricbsd-gui.iso
+IMGFILE?=		${ISODIR}/eccentricbsd-gui.img
 
 .if !make(nopkgs)
 # NOTE: order important, do not sort package list
@@ -292,7 +292,7 @@ customizeiso:
 .endfor
 
 	pw -V ${ISOROOT}/etc useradd installer -o -u 0 -g 0 \
-		-c "DragonFly Installer" -d /root -s /usr/sbin/installer
+		-c "EccentricBSD Installer" -d /root -s /usr/sbin/installer
 	${CHROOT_CMD} "chpass -p '' root"
 	${CHROOT_CMD} "chpass -p '' installer"
 
