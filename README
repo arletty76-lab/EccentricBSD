@@ -1,28 +1,31 @@
-This is the top level of the DragonFly source directory.
+This is the top level of the EccentricBSD source directory (based on
+DragonFly BSD).
 
-For copyright information, please see the file COPYRIGHT in this
-directory (additional copyright information also exists for some
+For copyright and licensing information, please see the file COPYRIGHT in
+this directory (additional copyright information also exists for some
 sources in this tree - please see the specific source directories for
 more information).
 
+Project homepage and documentation:
+   https://www.eccentricbsd.org/
+
 The Makefile in this directory supports a number of targets for
-building components (or all) of the DragonFly source tree, the most
+building components (or all) of the EccentricBSD source tree, the most
 commonly used being ``buildworld'' and ``installworld'', which rebuild
-and install everything in the DragonFly system from the source tree
-except the kernel, the kernel-modules and the contents of /etc.  The
+and install everything in the base system from the source tree except
+the kernel, the kernel-modules and the contents of /etc.  The
 ``buildkernel'' and ``installkernel'' targets build and install
 the kernel and the modules (see below).  Please see the top of
 the Makefile in this directory for more information on the
 standard build targets and compile-time flags.
 
-Building a kernel is a somewhat involved process.  Documentation
-for it can be found at:
+Upstream DragonFly BSD documentation and build references can be found at:
    http://www.dragonflybsd.org/docs/handbook/
 Also see the build(7) and config(8) man pages.
 
 Note: If you want to build and install the kernel with the
 ``buildkernel'' and ``installkernel'' targets, you might need to build
-world before.  More information is available in the DragonFly handbook.
+world before.
 
 The kernel configuration files reside in the sys/config sub-directory.
 The X86_64_GENERIC is the default x86_64 kernel configuration used in
@@ -41,7 +44,7 @@ contrib		Packages contributed by 3rd parties.
 
 crypto		Cryptography stuff (see crypto/README).
 
-doc		Documentation for DragonFly BSD.
+doc		System documentation.
 
 etc		Template files for /etc.
 
@@ -56,7 +59,7 @@ lib		System libraries.
 
 libexec		System daemons.
 
-nrelease	Framework for building the ``live'' CD image.
+nrelease	Framework for building the ``live'' CD/ISO image.
 
 initrd		Build system for statically linked /rescue utilities and
 		initial ramdisk creation.
