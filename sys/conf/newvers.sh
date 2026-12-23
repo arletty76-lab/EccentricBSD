@@ -32,11 +32,11 @@
 
 LC_ALL=C; export LC_ALL
 
-OSTYPE="DragonFly"
+OSTYPE="EccentricBSD"
 
 # Set the branch.
 # Examples: "DEVELOPMENT_6_5", "RELEASE_6_4"
-BRANCH="DEVELOPMENT_6_7"
+BRANCH="RELEASE_1_0"
 
 # The directory where the source resides
 SRCDIR=$1
@@ -110,6 +110,6 @@ else
 fi
 
 stamp=$(date +%Y%m%d)
-echo DragonFly-${MACHINE}-${stamp}-${SBRANCH}-${GITREV} > vers.txt
+echo EccentricBSD-${MACHINE}-${stamp}-${SBRANCH}-${GITREV} > vers.txt
 
 echo $((v + 1)) > version
