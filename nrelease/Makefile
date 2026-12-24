@@ -66,6 +66,11 @@ DPORTS_PACKAGES?=	ports-mgmt/pkg \
 			devel/git-lite \
 			dns/bind-tools \
 			net/isc-dhcp44-server \
+			x11/xorg \
+			x11-drivers/xf86-input-libinput \
+			x11-wm/xfce4 \
+			x11/lightdm \
+			x11/lightdm-gtk-greeter \
 			${DPORTS_EXTRA_PACKAGES}
 
 # dports options to use when building packages
@@ -295,6 +300,13 @@ customizeiso:
 		-c "EccentricBSD Installer" -d /root -s /usr/sbin/installer
 	${CHROOT_CMD} "chpass -p '' root"
 	${CHROOT_CMD} "chpass -p '' installer"
+
+	echo 'dbus_enable="YES"' >> ${ISOROOT}/etc/rc.conf
+	echo 'lightdm_enable="YES"' >> ${ISOROOT}/etc/rc.conf
+	echo 'dbus_enable="YES"' >> ${ISOROOT}/etc.hdd/rc.conf
+	echo 'lightdm_enable="YES"' >> ${ISOROOT}/etc.hdd/rc.conf
+	echo 'exec startxfce4' > ${ISOROOT}/root/.xinitrc
+	echo 'exec startxfce4' > ${ISOROOT}/usr/share/skel/dot.xinitrc
 
 .for UPGRADE_ITEM in Makefile			\
 		     etc.${MACHINE_ARCH} 	\
